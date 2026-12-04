@@ -13,14 +13,14 @@ public class DialogueManager : MonoBehaviour
     [Header("Settings")]
     public float textSpeed = 0.03f;
 
+    public PlayerMovement playerMovement;
+
     [Header("Character Panels")]
     public GameObject[] characterPanels;
     public int[] dialogueCharacters;
 
     private int currentLineIndex;
     private bool isTyping;
-
-
 
     public GameObject dialoguePanel;
     public GameObject dialgueTextObject;
@@ -39,6 +39,12 @@ public class DialogueManager : MonoBehaviour
 
     void StartDialogue()
     {
+        playerMovement.canMove = false;
+
+        dialoguePanel.SetActive(true);
+        dialgueTextObject.SetActive(true);
+        dialogueCharacterObject.SetActive(true);
+
         currentLineIndex = 0;
         StartCoroutine(DisplayDialogue());
     }
@@ -81,6 +87,8 @@ public class DialogueManager : MonoBehaviour
                 dialoguePanel.SetActive(false);
                 dialgueTextObject.SetActive(false);
                 dialogueCharacterObject.SetActive(false);
+
+                playerMovement.canMove = true;
             }
         }
     }

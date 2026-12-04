@@ -11,6 +11,7 @@ public class PlayerMovement : MonoBehaviour
     private float x;
     private float y;
     private bool moving;
+    public bool canMove = true;
 
     private Vector2 inputDirection;
 
@@ -22,6 +23,13 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if (!canMove)
+        {
+            rb.linearVelocity = Vector2.zero;
+            animator.SetBool("Moving", false);
+            return;
+        }
+
         // Get input from the player
         x = Input.GetAxisRaw("Horizontal");
         y = Input.GetAxisRaw("Vertical");
@@ -33,7 +41,7 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         // Move the player
-        rb.linearVelocity = inputDirection * moveSpeed;
+        rb.linearVelocity = canMove ? inputDirection * moveSpeed : Vector2.zero;
     }
 
     void AnimateMovement()
