@@ -106,7 +106,7 @@ TextureImporter:
         x: 0
         y: 0
         width: 16
-        height: 26
+        height: 25
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,7 +128,7 @@ TextureImporter:
         x: 16
         y: 0
         width: 16
-        height: 26
+        height: 25
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,8 +137,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 423c1ee49cca35557bccf3128160b5ec
-      internalID: 1017425134
+      spriteID: fcba401bde47f54e8ad7d9e333794e7f
+      internalID: -448689771
       vertices: []
       indices: 
       edges: []
@@ -147,7 +147,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 259adf548c7da68c09df7a91415cea51
+    spriteID: fc74cf8f4b5dc2253b8595c3d9e92ec6
     internalID: 0
     vertices: []
     indices: 
@@ -158,7 +158,7 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       backEmilySprite_0: -6718440431790101772
-      backEmilySprite_1: 1017425134
+      backEmilySprite_1: -448689771
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
