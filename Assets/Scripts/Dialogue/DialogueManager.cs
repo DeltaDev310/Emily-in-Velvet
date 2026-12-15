@@ -12,6 +12,7 @@ public class DialogueManager : MonoBehaviour
 
     [Header("Settings")]
     public float textSpeed = 0.03f;
+    public bool StartOnAwake = true;
 
     public PlayerMovement playerMovement;
 
@@ -29,7 +30,10 @@ public class DialogueManager : MonoBehaviour
     void Start()
     {
         dialogueText.text = string.Empty;
-        StartDialogue();
+        if (StartOnAwake)
+        {
+            StartDialogue();
+        }
     }
 
     void Update()
@@ -37,7 +41,7 @@ public class DialogueManager : MonoBehaviour
         NextLine();
     }
 
-    void StartDialogue()
+    public void StartDialogue()
     {
         playerMovement.canMove = false;
 
@@ -46,6 +50,27 @@ public class DialogueManager : MonoBehaviour
         dialogueCharacterObject.SetActive(true);
 
         currentLineIndex = 0;
+        StartCoroutine(DisplayDialogue());
+    }
+
+    public void StartDialogue(string[] customLines, int[] customCharacters)
+    {
+        if (customLines == null || customLines.Length == 0) return;
+
+        dialogueLines = customLines;
+        dialogueCharacters = customCharacters;
+
+        if (playerMovement != null)
+        {
+        playerMovement.canMove = false;
+        }
+
+        dialoguePanel.SetActive(true);
+        dialgueTextObject.SetActive(true);
+        dialogueCharacterObject.SetActive(true);
+
+        currentLineIndex = 0;
+        StopAllCoroutines();
         StartCoroutine(DisplayDialogue());
     }
 
@@ -65,7 +90,7 @@ public class DialogueManager : MonoBehaviour
         isTyping = false;
     }
 
-    void NextLine()
+    public void NextLine()
     {
         if (Input.GetKeyDown(KeyCode.Space) ||
             Input.GetMouseButtonDown(0))
@@ -93,7 +118,7 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
-    void ChangeCharacter(int characterIndex)
+    public void ChangeCharacter(int characterIndex)
     {
         // Disable every character panel
         foreach (GameObject panel in characterPanels)
