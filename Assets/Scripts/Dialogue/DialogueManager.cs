@@ -22,6 +22,8 @@ public class DialogueManager : MonoBehaviour
 
     private int currentLineIndex;
     private bool isTyping;
+    public bool IsDialogueActive => dialoguePanel != null && dialoguePanel.activeSelf;
+
 
     public GameObject dialoguePanel;
     public GameObject dialgueTextObject;
@@ -116,6 +118,8 @@ public class DialogueManager : MonoBehaviour
                 playerMovement.canMove = true;
             }
         }
+
+        if (!IsDialogueActive) return;
     }
 
     public void ChangeCharacter(int characterIndex)
