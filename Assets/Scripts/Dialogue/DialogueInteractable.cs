@@ -23,6 +23,7 @@ public class DialogueInteractable : MonoBehaviour, IInteractable
 
     private void Reset()
     {
+        // Attempt to find a DialogueManager in the scene if not assigned
         if (dialogueManager == null)
         {
             dialogueManager = FindFirstObjectByType<DialogueManager>();
@@ -31,11 +32,15 @@ public class DialogueInteractable : MonoBehaviour, IInteractable
 
     public void Interact()
     {
+        // Prevent interaction if dialogue is already active
+        if (dialogueManager.IsDialogueActive) return;
+        // Check if the dialogue should only trigger once and if it has already been triggered
         if (triggerOnce && hasTriggered) return;
         if (dialogueManager == null) return;
 
         hasTriggered = true;
 
+        // Override text speed if specified
         if (overrideTextSpeed)
         {
             dialogueManager.textSpeed = textSpeed;

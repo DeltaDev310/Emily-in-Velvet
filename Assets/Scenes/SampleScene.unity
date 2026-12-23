@@ -1158,7 +1158,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueInteractable
   dialogueManager: {fileID: 583532703}
   lines:
-  - 'why these flowers dont have any smell? '
+  - 'Why these flowers dont have any smell? '
   - . . .
   characterIndices: 0000000000000000
   overrideTextSpeed: 0
@@ -1303,7 +1303,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueInteractable
   dialogueManager: {fileID: 583532703}
   lines:
-  - 'why these flowers dont have any smell? '
+  - 'Why these flowers dont have any smell? '
   - . . .
   characterIndices: 0000000000000000
   overrideTextSpeed: 0
